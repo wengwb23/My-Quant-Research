@@ -1,0 +1,47 @@
+{
+  "agreed_on": "2026-11-12",
+  "applies_to": "new formal strategy and tradable factor-portfolio backtests",
+  "windows": [
+    {
+      "label": "长历史",
+      "start": "2010-01-01"
+    },
+    {
+      "label": "近五年",
+      "trailing_calendar_years": 5
+    },
+    {
+      "label": "近三年",
+      "trailing_calendar_years": 3
+    },
+    {
+      "label": "近一年",
+      "trailing_calendar_years": 1
+    }
+  ],
+  "common_end": "latest complete trading day supported by required data as of the run date; disclose any data lag and cause",
+  "separate_live_simulation": {
+    "label": "2026年6月起模拟实盘",
+    "start": "2026-06-01",
+    "use_common_end": true,
+    "start_in_cash": true,
+    "simulate_each_initial_capital_independently": true,
+    "report_equity_curve_and_month_end_values_in_cny": true
+  },
+  "independent_cash_accounts": true,
+  "same_rules_and_parameters_across_windows": true,
+  "include_annual_breakdown": true,
+  "warmup_before_evaluation": true,
+  "missing_history": "retain requested window in report; disclose unavailable coverage, actual first signal and first trade; never fabricate history",
+  "performance_policy": "统一回测口径.md",
+  "changes_frozen_live_rules": false,
+  "capital_agreed_on": "2026-11-27",
+  "initial_capitals_cny_each_window": [
+    10000,
+    100000
+  ],
+  "independent_cash_accounts_across_capitals": true,
+  "same_signals_parameters_fees_lot_across_capitals": true,
+  "fixed_CNY_thresholds_scale_with_capital": false,
+  "do_not_linearly_scale_equity_curve": true
+}

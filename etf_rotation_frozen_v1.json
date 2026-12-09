@@ -1,0 +1,19 @@
+{
+  "version": "rotation-volume-5d-v1",
+  "signal": "volume",
+  "breadth_below": 0.70,
+  "max_replacements": 1,
+  "weight": 0.20,
+  "prior_20d_adjusted_max_percentile": 0.50,
+  "recent_5d_adjusted_min_percentile_strict": 0.75,
+  "recent_5d_absolute_return_positive": true,
+  "volume_window": 5,
+  "volume_reference_preceding_sessions": 20,
+  "volume_ratio_above_one_and_peer_median": true,
+  "positive_day_turnover_exceeds_negative": true,
+  "entry": "next_month_first_session_close",
+  "exit": "exit5",
+  "exit_sessions_after_entry": 5,
+  "extra_sleeve_cost_bp": 30,
+  "observed_through": "2026-11-02"
+}

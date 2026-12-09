@@ -1,0 +1,15 @@
+{
+  "objective": "net_excess_return_over_same_universe_equal_weight",
+  "primary_candidate": "buffered_expansion",
+  "direction": "long_only",
+  "selection_count": 5,
+  "rebalance_every_market_days": 5,
+  "minimum_holding_market_days": 10,
+  "retention_rank_fraction": 0.7,
+  "ridge_alpha": 100,
+  "minimum_training_rows": 300,
+  "first_test_year": 2020,
+  "one_way_cost_bps": [0, 5, 10],
+  "universe_source": "data/sector_etfs/adjusted.parquet",
+  "live_trading_enabled": false
+}

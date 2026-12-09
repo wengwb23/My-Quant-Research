@@ -1,0 +1,13 @@
+{
+  "commission_rate_each_side": 0.0005,
+  "minimum_commission_cny_per_order": 5,
+  "etf_secondary_market_stamp_duty_rate": 0,
+  "strategy_simulated_sell_stamp_duty_rate": 0,
+  "a_share_sell_stamp_duty_rate_since_2023_08_28": 0.0005,
+  "a_share_buy_stamp_duty_rate": 0,
+  "verified_on": "2026-11-09",
+  "sources": [
+    "https://guangdong.chinatax.gov.cn/gdsw/zjfg/2023-03/06/content_1f02a0e8bc254856aa0cc68a8cae0c74.shtml",
+    "https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=97971"
+  ]
+}
