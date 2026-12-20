@@ -1,31 +1,35 @@
-# 个人量化研究
+# My Quant Research
 
-用中国 A 股与境内 ETF 的时点数据做策略研究，覆盖行业轮动、个股选取、组合风险与交易执行。独立模拟 1 万元、10 万元两个账户，按实际整手、现金、佣金、适用税费及可交易性核算。历史结果用于研究与复盘。
+**行业 ETF 轮动与 A 股价格冲击研究** · 2026 年 12 月精选
 
-## 代表性研究
+一次急涨之后，股票还值得追吗？在 213 个信号周里，从次日开盘算起，强正冲击组随后 20 个交易日的累计相对收益平均比中正组低 **0.625 个百分点**。把观察期缩到一周，证据就弱了。
 
-| 主题 | 归档 |
-|---|---|
-| E007 双席配置、退出与黄金防守 | [策略档案](个人量化库/策略库/E007_双席择势.md) · [收益归因](research/results/research_e007_attribution_improvements/E007归因与改善.md) |
-| E007 共同暴露 | [两席共振与换标](research/results/research_e007_pair_overlap/E007两席共振与换标.md) · [覆盖复核](research/results/research_e007_pair_overlap_audit/coverage.csv) |
-| 跨境宽基 | [收益互补与溢价执行](research/results/research_us_premium_execution/第二策略与两席风险复核.md) |
-| 行业信号迁移到个股 | [行业信号迁移](research/results/research_e007_stock_transfer/E007行业信号迁移到个股.md) · [个股复核频率](research/results/research_stock_sector_cadence/个股策略频率检验.md) |
-| 个股动量 | [动量与追强](research/results/research_stock_sector_momentum/个股动量与追强检验.md) |
+把这条线索用到选股上，结果更值得看。过滤急涨股后，两个模拟账户都跑赢了直接追涨的基线，但本金仍损失约三分之二。**这套个股策略已淘汰。**
 
-统一口径和样本规则见[统一回测口径](个人量化库/统一回测口径.md)及[ETF 研究覆盖约定](个人量化库/ETF研究样本覆盖约定.md)。
+| 研究 | 核心问题 | 可核对的证据 |
+| --- | --- | --- |
+| [E007 · 行业 ETF 轮动](studies/etf.md) | 减少持仓和增加周度退出，各自改变了什么？ | [四种规则与滑点压力](evidence/e007.csv) |
+| [72–73 · 冲击响应](studies/shocks.md) | 隔夜跳空、冲击方向和强度，哪一项影响结论？ | [逐周系数](evidence/week73.csv) · [联合区间](evidence/ci73.csv) |
+| [74 · 两仓账户实验](studies/accounts.md) | 统计差异能否转化为扣费后盈利？ | [每日权益](evidence/equity.csv) · [压力测试](evidence/accounts.csv) |
 
-## 代码与复现
+![六项冲击强度比较中，仅正端20日差在两种块长下均通过](figures/shocks.png)
 
-- `src/` 存放数据访问和回测、复核模块。
-- `research/scripts/` 存放各项研究及复现入口。
-- `research/results/` 存放代表性历史报告、图表和汇总。报告中提到的部分底表由本地研究流程生成。
-- `tools/` 和 `tests/` 存放数据准备、维护与核验工具。
+## 本地复核
 
-使用 Python 3.11。克隆后从仓库目录执行：
+在仓库根目录运行，建议使用 Python 3.11 或 3.12。
 
-```powershell
+```bash
 python -m pip install -r requirements.txt
-python run.py --list
+python verify.py
+python -m unittest discover -s tests
 ```
 
-行情、财务、指数成分和部分流程中间数据需要单独按相应数据源权限准备。Tushare 凭据通过本机环境变量 `TUSHARE_TOKEN` 或已忽略的根目录 `token.txt` 配置，参见 [A 股本地研究数据仓库](docs/A股本地数据仓库.md)。部分历史实验使用特定版本的本地缓存。使用 AkShare 的辅助工具需要另外安装 `akshare`。
+安装依赖后可离线运行。[复核脚本](verify.py) 从逐周系数重算任务 72、73 的联合区间，从每日模拟权益重算任务 74 的收益、回撤和周收益差区间。E007 只核对本金、期末权益与净收益的一致性。
+
+公开数据仅含研究汇总、逐周系数与模拟账户权益。完整行情、财报和逐笔订单未随仓库发布，无法从原始数据重新选股。所有业绩均为历史模拟，未证明样本外收益。
+
+## 下一项研究
+
+同样上涨的两只行业 ETF，一只由少数重仓股拉动，另一只由多数成分股共同上涨。控制 ETF 自身走势和既有广度后，这种差别还有预测信息吗？任务 75 已确定检验方案，尚无结果，E007 保持冻结。
+
+[查看精简前的完整公开版本](https://github.com/wengwb23/My-Quant-Research/tree/e8dbd77c027ae1159a57d1e12a824af889427828)，包括原运行入口、历史实验和工具。旧版数字请结合相应版本的口径阅读。
