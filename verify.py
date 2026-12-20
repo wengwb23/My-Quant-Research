@@ -61,7 +61,21 @@ def check_equity():
 def main():
     etf = read("e007")
     np.testing.assert_allclose(etf.final / etf.capital - 1, etf.net_return, atol=1e-9)
-    print("E007: terminal values reconciled; ETF trades are not reconstructed")
+    daily = read("e007_daily").set_index("date")
+    assert daily.index.is_unique and daily.index.is_monotonic_increasing
+    for k in (10000, 100000):
+        ref = etf.query("arm == 'two_weekly' and bps == 0 and capital == @k").iloc[0]
+        assert (daily.index[0], daily.index[-1]) == (ref.start, ref.end)
+        v = np.r_[k, daily[str(k)]]
+        np.testing.assert_allclose([v[-1] / k - 1, (v / np.maximum.accumulate(v) - 1).min()],
+                                   [ref.net_return, ref.max_drawdown], rtol=0, atol=1e-9)
+    m = read("e007_months")
+    assert len(m) == m.case_month.nunique() == 24
+    gap = (m.e007 - m.raw).round(10)
+    np.testing.assert_equal([(gap > 0).sum(), (gap == 0).sum(), (gap < 0).sum()], [5, 16, 3])
+    np.testing.assert_allclose(m[["e007", "raw", "same_pool", "five_pool"]].mean(),
+                               [.07814, .068915, .026961, .047687], atol=1e-6, rtol=0)
+    print("E007: daily equity, drawdowns and 24 monthly comparisons verified")
     a = read("week72")
     check_ci(pd.DataFrame({"H1": -a.P20 - a.N20, "H2": a.P5 - a.P20, "H3": -a.N20}), 72)
     b = read("week73")
